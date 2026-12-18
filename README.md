@@ -1,2 +1,11 @@
-# footage-library
-Footage Library · 口播动效库与 Remotion 源码
+# Footage Library
+
+[打开动效库](https://jiangjinhong181-spec.github.io/footage-library/)
+
+## 001 双主页 · 粉丝指数
+
+下载 profiles.mp4 可直接用于剪辑。1080 × 1920，30 fps，无声，按成片的 1.15 倍速导出。页面可离线打开，需保留同目录视频。
+
+原速 Remotion 工程共 103 帧。安装 Node.js 后运行 `npm install` 和 `npm run dev` 预览，`npm run render` 导出原速视频。原版字体为 macOS 苹方及 Avenir Next，其他系统的字形可能不同。
+
+复用时替换 public 下的两张截图，并在 story.jsx 的 Page 中修改账号名、数字与高亮坐标。Scene 控制入场时间。截图和数据仅反映制作时的画面，重新发布前请核对素材授权。

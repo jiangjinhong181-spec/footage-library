@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双主页 · 粉丝指数 | Footage Library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#18221f;font:15px Arial,"PingFang SC",sans-serif}header,main,footer{width:min(1120px,90%);margin:auto}header,footer,.row,nav,a,button{display:flex;align-items:center;justify-content:space-between}header{height:80px;border-bottom:1px solid #c7cdc7}strong{font-size:21px;letter-spacing:-.9px;display:flex;align-items:center;gap:12px}i{width:29px;height:25px;background:repeating-linear-gradient(90deg,#18221f 0 7px,transparent 7px 10px);transform:skew(-19deg)}a,button,select{color:inherit;background:none;font:inherit;text-decoration:none;border:0;cursor:pointer;gap:14px}a:hover,button:hover{opacity:.72}main{display:grid;grid-template-columns:1fr 1.16fr;gap:8%;align-items:center;padding:32px 0}small,time,output,footer{font:13px Menlo,monospace;letter-spacing:.02em}small{display:inline-block;background:#74eabe;padding:6px 10px}h1{font-size:clamp(38px,4.1vw,62px);letter-spacing:-.045em;margin:22px 0 14px;line-height:1.15}p{line-height:1.85;color:#53605a;margin:0 0 26px;max-width:28em}h2{font-size:13px;margin:0 0 10px}nav{display:block;border-top:1px solid #bec8c0}nav button{width:100%;padding:13px 4px;border-bottom:1px solid #cfd6ce;text-align:left}nav span{flex:1}nav button:after{content:'↗'}nav button.active{background:#d7f5e7}time{color:#52665f}.download{margin-top:26px;padding:17px 20px;background:#18221f;color:white;border-radius:6px}.download b{color:#74eabe}article{background:#18221f;color:white;border-radius:14px;overflow:hidden}.stage{position:relative;display:grid;place-items:center;background:radial-gradient(#70807855 1px,transparent 1px) 0 0/15px 15px,#27342f}video{width:auto;max-width:100%;height:clamp(460px,68vh,720px);display:block;cursor:pointer;box-shadow:0 0 32px #0004}section{padding:12px 20px}input{display:block;width:100%;margin:0 0 6px;accent-color:#71efba;cursor:pointer}.row button{font-size:18px;width:36px;height:34px;justify-content:center}.row{gap:10px}output{flex:1;font-size:12px}select{font-size:14px}option{color:black}footer{border-top:1px solid #c7cdc7;padding:18px 0;color:#55645d;font-size:12px}
+@media(max-width:760px){header{height:60px;font-size:13px}strong{font-size:18px}main{display:flex;flex-direction:column;align-items:stretch;gap:15px;padding:18px 0}aside{display:contents}.intro{order:-1}h1{font-size:31px;margin:9px 0}small{font-size:11px;padding:4px 6px}p{font-size:13px;margin:0}video{height:min(55svh,145vw)}section{padding:9px 12px}.steps{order:2}footer{font-size:10px}}
+</style>
+<header><strong><i></i>Footage Library</strong><a href="https://github.com/jiangjinhong181-spec/footage-library">GitHub ↗</a></header>
+<main><aside><div class="intro"><small>001 / 口播动效</small>
+<h1>双主页 · 粉丝指数</h1>
+<p>两张主页错位叠放，深色浮卡从两侧滑入。薄荷绿划过粉丝数字，把视线从头像引向数据。</p></div>
+<div class="steps"><h2>关键帧 · 点击定位</h2>
+<nav><button data-f="5"><time>0.17 s</time><span>第一张主页入场</span></button>
+<button data-f="13"><time>0.43 s</time><span>首组数字高亮</span></button>
+<button data-f="21"><time>0.70 s</time><span>第二张主页上移</span></button>
+<button data-f="32"><time>1.07 s</time><span>双卡就位，镜头缓推</span></button></nav>
+<a class="download" download="双主页-粉丝指数.mp4" href="profiles.mp4">下载动效 MP4 <b>↓</b></a></div></aside>
+<article><div class="stage"><video muted autoplay loop playsinline preload="auto" src="profiles.mp4" aria-label="双主页动效"></video></div>
+<section><input type="range" min="0" max="89" value="0" aria-label="逐帧定位">
+<div class="row"><button id="play" aria-label="播放或暂停">▶</button><button id="reset" aria-label="重播">↺</button><output></output>
+<select aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select></div></section></article></main>
+<footer><span>1080 × 1920 · 30 FPS</span><a href="https://github.com/jiangjinhong181-spec/footage-library/blob/main/story.jsx">Remotion 源码 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),v=$('video'),bar=$('input'),steps=[...document.querySelectorAll('nav button')];
+function update(){
+ const f=Math.floor(v.currentTime*30+.001);
+ bar.value=f;
+ $('output').value=v.currentTime.toFixed(2)+' / '+(v.duration||3).toFixed(2)+' s';
+ steps.forEach((b,i)=>b.classList.toggle('active',f>=(i?+b.dataset.f:0)&&f<+(steps[i+1]?.dataset.f||Infinity)));
+ $('#play').textContent=v.paused?'▶':'Ⅱ';
+}
+function seek(f){v.pause();v.currentTime=Number(f)/30;update()}
+steps.forEach(b=>b.onclick=()=>seek(b.dataset.f));
+bar.oninput=()=>seek(bar.value);
+v.onloadedmetadata=()=>{bar.max=Math.round(v.duration*30)-1;update()};
+$('#play').onclick=v.onclick=()=>v.paused?v.play():v.pause();
+$('#reset').onclick=()=>{v.currentTime=0;v.play()};
+$('select').onchange=e=>v.playbackRate=Number(e.target.value);
+v.onplay=v.onpause=v.onseeked=update;
+function tick(){if(!v.paused)update();requestAnimationFrame(tick)}tick();update();
+</script></html>

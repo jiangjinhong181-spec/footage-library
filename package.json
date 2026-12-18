@@ -1,0 +1,14 @@
+{
+  "name": "footage-library",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio story.jsx",
+    "render": "remotion render story.jsx Screens original.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.550"
+  }
+}
