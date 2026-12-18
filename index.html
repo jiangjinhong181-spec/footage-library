@@ -8,10 +8,10 @@
 body{margin:0;min-height:100svh;display:grid;place-items:center;padding:4vw;background:var(--bg);color:#353635;font:14px 'Helvetica Neue','PingFang SC',sans-serif}
 main{width:min(1100px,100%);min-width:0;padding:22px;display:grid;grid-template-columns:36% 1fr;gap:24px;box-shadow:var(--up),inset 2px 2px 8px #fff9;border-radius:58px}
 header,section,article,aside,button,.circle,.download,nav{border-radius:var(--round);box-shadow:var(--up);background:var(--bg)}
-header,.row,.controls,.switch,nav button,.download{display:flex;align-items:center;justify-content:space-between}
+header,.row,.controls,nav button,.download{display:flex;align-items:center;justify-content:space-between}
 header{grid-column:1/-1;padding:9px 14px;gap:26px;height:70px}
 a,button,select{font:inherit;color:inherit;text-decoration:none;border:none;cursor:pointer}
-a:hover,button:hover{color:#446c52}button:active,.circle:active,button[aria-pressed=true]{box-shadow:var(--in)}
+a:hover,button:hover{color:#446c52}button:active,.circle:active{box-shadow:var(--in)}
 button,.circle{display:grid;place-items:center;padding:0;width:48px;height:48px;flex:none}
 .logo{display:grid;gap:3px;align-content:center}
 .logo i{height:5px;background:#414240;border-radius:20px;width:10px}
@@ -43,28 +43,16 @@ aside .row{font-size:13px;color:#565854;align-items:center}
 article{grid-area:2/2/4/3;position:relative;overflow:hidden;background:linear-gradient(130deg,#ececeb,#dededd);min-width:0;container-type:inline-size;display:flex;flex-direction:column;padding:32px 36px}
 h1{margin:0;font-size:clamp(32px,7cqw,48px);letter-spacing:-.045em;font-weight:300}
 p{margin:8px 0 0;color:#60625f}
-.switch{padding:4px;box-shadow:var(--in);border-radius:40px;align-self:flex-start}
-.switch button{width:60px;height:36px;box-shadow:none;background:none}
-.switch button[aria-pressed=true]{background:var(--bg);box-shadow:-2px -2px 6px #fff,3px 4px 7px #0002}
-.stage{position:relative;flex:1;display:grid;align-content:center;gap:5cqw;padding:30px 0}
-figure{margin:0;width:79%;padding:3cqw 5cqw;border-radius:6cqw;box-shadow:-7px -8px 18px #fffd,10px 14px 21px #0002,inset 1px 1px 2px #fffa;background:linear-gradient(115deg,#eaeae9,#e1e1df)}
-figure+figure{justify-self:end}
-figcaption{display:flex;align-items:center;gap:10px;font-size:max(14px,3cqw)}
-figcaption:before{content:'';border-radius:100%;background:var(--tone);width:13px;height:13px}
-figure div{display:flex;align-items:baseline;justify-content:space-between;font-size:max(12px,2.5cqw);color:#555953}
-em{font:300 12cqw/1.16 'Helvetica Neue',sans-serif;letter-spacing:-.06em;color:#353735;position:relative;isolation:isolate}
-em:before{content:'';position:absolute;inset:63% -3% 8%;border-radius:8px;background:var(--tone);opacity:.53;z-index:-1;transform-origin:left;transform:scaleX(var(--fill))}
-em span{font-size:5cqw;margin-left:.14em;letter-spacing:0}
-video{position:absolute;inset:4% 0;margin:auto;height:92%;max-width:100%;border-radius:16px}
-.original figure,article:not(.original) video{visibility:hidden}
+.stage{flex:1;display:grid;place-items:center;padding:16px 0;cursor:pointer}
+video{display:block;height:clamp(395px,54svh,560px);aspect-ratio:9/16;max-width:100%;border-radius:16px;box-shadow:var(--up);object-fit:contain}
 .controls{gap:17px}
 .controls button{font-size:17px}
 select{background:transparent;padding:6px}
 #seek{flex:1;min-width:0;width:40px;appearance:none;height:10px;border-radius:10px;box-shadow:var(--in);background:linear-gradient(to right,#859985 var(--pos),transparent var(--pos));cursor:pointer}
 #seek::-webkit-slider-thumb{appearance:none;width:19px;height:19px;background:#eee;border-radius:50%;box-shadow:2px 3px 6px #0004}
-@media(max-width:940px){main{grid-template-columns:38% 1fr;gap:18px}section,aside,article{padding:19px}header span{display:none}.switch button{width:48px}.controls{gap:9px}nav{padding:5px 12px}aside .row{font-size:12px}}
-@media(max-width:760px){body{padding:20px 12px}main{max-width:510px;display:flex;flex-direction:column;padding:13px;border-radius:39px;gap:20px}article{order:1}section{order:2}aside{order:3}header{gap:12px;height:57px;padding:8px}header a:not(.logo){font-size:12px}strong{font-size:17px}.circle,button{width:40px;height:40px}:root{--round:30px}h1{font-size:27px}.switch button{height:30px;width:42px;font-size:12px}.stage{min-height:325px}figure{width:87%;padding:5cqw}em{font-size:14cqw}p{font-size:12px}.controls{gap:6px}#dial{max-width:145px}.reading{padding-right:12px}section{gap:18px}output{font-size:30px}}
-@media(max-width:370px){header a:not(.logo){display:none}article{padding:15px}h1{font-size:23px}.controls button{width:34px;height:34px}figure{width:93%}}
+@media(max-width:940px){main{grid-template-columns:38% 1fr;gap:18px}section,aside,article{padding:19px}header span{display:none}.controls{gap:9px}nav{padding:5px 12px}aside .row{font-size:12px}}
+@media(max-width:760px){body{padding:20px 12px}main{max-width:510px;display:flex;flex-direction:column;padding:13px;border-radius:39px;gap:20px}article{order:1}section{order:2}aside{order:3}header{gap:12px;height:57px;padding:8px}header a:not(.logo){font-size:12px}strong{font-size:17px}.circle,button{width:40px;height:40px}:root{--round:30px}h1{font-size:27px}video{height:auto;width:min(100%,31svh)}p{font-size:12px}.controls{gap:6px}#dial{max-width:145px}.reading{padding-right:12px}section{gap:18px}output{font-size:30px}}
+@media(max-width:370px){header a:not(.logo){display:none}article{padding:15px}h1{font-size:23px}.controls button{width:34px;height:34px}}
 </style>
 <main>
 <header><a class="circle logo" href="./" aria-label="首页"><i></i><i></i><i></i></a><strong>Footage Library</strong><a href="https://github.com/jiangjinhong181-spec/footage-library">GitHub ↗</a><span>口播动效　/　001</span></header>
@@ -78,18 +66,15 @@ select{background:transparent;padding:6px}
 <button data-f="32" style="--dot:#83949e">双卡就位<time>1.07 s</time></button>
 </nav></section>
 <aside><a class="download" download="双主页-粉丝指数.mp4" href="profiles.mp4">下载原片 MP4 <b>↓</b></a><div class="row"><span>1080 × 1920 · 30 fps</span><a href="https://github.com/jiangjinhong181-spec/footage-library/blob/main/story.jsx">源码 ↗</a></div></aside>
-<article><div class="row"><div><h1>双主页</h1><p>粉丝指数 · 口播动效 001</p></div><div class="switch"><button aria-pressed="true">文字</button><button aria-pressed="false">原片</button></div></div>
+<article><div class="row"><div><h1>双主页</h1><p>粉丝指数 · 口播动效 001</p></div></div>
 <div class="stage">
-<figure style="--tone:#95b490"><figcaption>薛辉小清新</figcaption><div>粉丝指数<em>290.3<span>万+</span></em></div></figure>
-<figure style="--tone:#e8ad74"><figcaption>亲爱的安先生</figcaption><div>粉丝指数<em>230.8<span>万+</span></em></div></figure>
 <video muted autoplay loop playsinline preload="auto" src="profiles.mp4" aria-label="双主页原片"></video>
 </div>
 <div class="controls"><button id="play" aria-label="播放或暂停">▶</button><input type="range" id="seek" min="0" max="89" value="0" aria-label="逐帧定位"><select aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select><button id="prev" aria-label="上一帧">‹</button><button id="next" aria-label="下一帧">›</button></div>
 </article></main>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const v=$('video'),dial=$('#dial'),steps=all('nav button'),cards=all('figure');
-const ease=x=>1-(1-Math.max(0,Math.min(1,x)))**3;
+const v=$('video'),dial=$('#dial'),steps=all('nav button');
 function update(){
  const f=Math.min(89,Math.floor(v.currentTime*30+.001));
  for(const bar of all('input'))bar.value=f;
@@ -98,13 +83,7 @@ function update(){
  $('output').value=v.currentTime.toFixed(2)+' s';
  steps.forEach((b,i)=>b.classList.toggle('active',f>=(i?+b.dataset.f:0)&&f<+(steps[i+1]?.dataset.f||Infinity)));
  $('#play').textContent=v.paused?'▶':'Ⅱ';
- cards.forEach((card,i)=>{
-  const t=v.currentTime*34.5-(i?18:-2),enter=ease((t+1)/10);
-  card.style.opacity=enter;
-  card.style.transform='translate('+(1-enter)*(i?-18:18)+'%,'+((1-enter)*32+(i?0:55*(1-ease((t-11)/15))))+'%) scale('+(1+f*.00022)+')';
-  card.style.setProperty('--fill',ease((t-7)/9));
-  card.querySelector('em').style.opacity=ease((t-3)/6);
- });
+
 }
 function seek(f){v.pause();v.currentTime=Math.min(89,Math.max(0,+f))/30;update()}
 steps.forEach(b=>b.onclick=()=>seek(b.dataset.f));
@@ -116,10 +95,6 @@ function scrub(e){
 }
 dial.onpointerdown=e=>{dial.setPointerCapture(e.pointerId);scrub(e)};
 dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))scrub(e)};
-all('.switch button').forEach((btn,i)=>btn.onclick=()=>{
- $('article').classList.toggle('original',i===1);
- all('.switch button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
-});
 $('#play').onclick=$('.stage').onclick=()=>v.paused?v.play():v.pause();
 $('#reset').onclick=()=>{v.currentTime=0;v.play()};
 $('#prev').onclick=()=>seek(+$('#seek').value-1);
