@@ -11,3 +11,7 @@
 复用时替换 public 下的两张截图，并在 story.jsx 的 Page 中修改账号名、数字与高亮坐标。Scene 控制入场时间。截图和数据仅反映制作时的画面，重新发布前请核对素材授权。
 
 打开页面即循环播放双主页原片。拖动表盘或进度条定位，左右箭头可逐帧查看。
+
+## 016–032 · Cat Tool
+
+[Animation source, frame map and export script](source/cat-tool/README.md)
