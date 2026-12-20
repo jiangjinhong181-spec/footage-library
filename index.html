@@ -76,6 +76,11 @@ body{grid-template-columns:minmax(0,1fr);padding:2.5vw}
 #filters button{width:auto;height:34px;padding:0 15px;font-size:13px}
 #filters [aria-pressed=true]{box-shadow:var(--in);color:#376040}
 #grid:not([data-empty=""])[data-empty]:after{content:attr(data-empty)}
+#sequence{height:36px;font-size:13px;padding:0 16px;white-space:nowrap;flex-shrink:0}
+#sequence[hidden]{display:none}
+article>.row{gap:10px;flex-wrap:wrap}
+#note p{margin-bottom:0}
+@media(max-width:760px){#sequence{font-size:12px;height:30px}.controls{gap:6px}.controls button{width:32px;height:32px;font-size:14px}.controls select{padding:4px;width:58px}#seek{min-width:15px}}
 </style>
 <main>
 <header><a class="circle logo" href="#library" aria-label="浏览全部镜头"><i></i><i></i><i></i></a><strong>Footage Library</strong><a href="https://github.com/jiangjinhong181-spec/footage-library">GitHub ↗</a><select id="picker" aria-label="切换镜头"></select></header>
@@ -89,7 +94,7 @@ body{grid-template-columns:minmax(0,1fr);padding:2.5vw}
 <button data-f="32" style="--dot:#83949e">双卡就位<time>1.07 s</time></button>
 </nav></section>
 <aside><a class="download" download="双主页-粉丝指数.mp4" href="profiles.mp4">下载原片 MP4 <b>↓</b></a><div class="row"><span>1080 × 1920 · 30 fps</span><a href="https://github.com/jiangjinhong181-spec/footage-library/blob/main/story.jsx">源码 ↗</a></div></aside>
-<article><div class="row"><div><h1>双主页</h1><p>粉丝指数 · 口播动效 001</p></div></div>
+<article><div class="row"><div><h1>双主页</h1><p>粉丝指数 · 口播动效 001</p></div><button id="sequence" hidden>Play all 17</button></div>
 <div class="stage">
 <video muted autoplay loop playsinline preload="auto" src="profiles.mp4" aria-label="双主页原片"></video>
 </div>
