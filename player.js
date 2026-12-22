@@ -1,3 +1,6 @@
+const seriesAt=i=>shots[i]?.at(-1)?.series
+const groupStart=i=>shots.findIndex(s=>s.at(-1)?.series===seriesAt(i))
+const playLabel=()=>v.loop?'Play all '+shots.filter(s=>s.at(-1)?.series===seriesAt(id)).length:'Loop this shot'
 const $=s=>document.querySelector(s),v=$('video'),dial=$('#dial'),picker=$('#picker'),grid=$('#grid'),seekBar=$('#seek'),speed=$('.controls select')
 const number=i=>String(i+1).padStart(3,'0')
 let fps=30, id=-1,lengthF=90,steps=[]
@@ -20,10 +23,12 @@ function show(i){
  id=i;picker.value=i
  const [title,type,start,len,desc,tip,...keys]=shots[i],num=number(i)
  const meta=typeof keys.at(-1)==='object'?keys.pop():null
+ const landscape=meta?.series==='截稿倒计时'
+ v.style.aspectRatio=landscape?'16/9':''
  fps=meta?.fps||30
  if(!meta) v.loop=true
  $('#sequence').hidden=!meta
- $('#sequence').textContent=v.loop?'Play all 17':'Loop this shot'
+ $('#sequence').textContent=playLabel()
  lengthF=len;seekBar.max=$('#dial input').max=len-1
  $('article').classList.toggle('wide',!!i)
  $('header strong').textContent='Footage Library'
@@ -37,7 +42,7 @@ function show(i){
  }
  steps=[...document.querySelectorAll('nav button')];steps.forEach(b=>b.onclick=()=>seek(b.dataset.f))
  const src=i?'clips/'+num+'.mp4':'profiles.mp4'
- $('aside .row').innerHTML=meta?'<span>1440 × 960 · 60 fps</span><span>中文原声与字幕</span>':i?'<span>1440 × 960 · 30 fps</span><span>含原声与字幕</span>':source
+ $('aside .row').innerHTML=landscape?'<span>1920 × 1080 · 30 fps</span><span>含原声与字幕</span>':meta?'<span>1440 × 960 · 60 fps</span><span>中文原声与字幕</span>':i?'<span>1440 × 960 · 30 fps</span><span>含原声与字幕</span>':source
  const a=$('.download');a.href=src;a.download=title+'.mp4';a.innerHTML=(meta?'Download':i?'下载片段':'下载原片')+' MP4 <b>↓</b>'
  v.setAttribute('aria-label',title);sound.hidden=!i
  v.poster='clips/'+num+'.jpg';v.src=src;v.playbackRate=+speed.value;v.play().catch(()=>{})
@@ -65,15 +70,15 @@ onkeydown=e=>{if(!e.target.matches('input,select')&&['ArrowLeft','ArrowRight'].i
 onhashchange=()=>{if(location.hash!=='#library')show(+location.hash.slice(1)-1)}
 $('#sequence').onclick=()=>{
  v.loop=!v.loop
- $('#sequence').textContent=v.loop?'Play all 17':'Loop this shot'
- if(!v.loop){if(id!==15)choose(15);else v.currentTime=0;v.play().catch(()=>{})}
+ $('#sequence').textContent=playLabel()
+ if(!v.loop){if(id!==groupStart(id))choose(groupStart(id));else v.currentTime=0;v.play().catch(()=>{})}
 }
-v.onended=()=>{if(!v.loop&&id>=15){const next=id+1<shots.length?id+1:15;show(next);history.replaceState(null,'','#'+number(next))}}
+v.onended=()=>{if(!v.loop&&id>=15){const next=seriesAt(id+1)===seriesAt(id)?id+1:groupStart(id);show(next);history.replaceState(null,'','#'+number(next))}}
 show(shots[+location.hash.slice(1)-1]?+location.hash.slice(1)-1:0)
 v.onplay=v.onpause=v.onseeked=update
 function tick(){if(!v.paused)update();requestAnimationFrame(tick)}tick()
 const filters=document.createElement('div');filters.id='filters';grid.before(filters)
-let category=id>=15?'Cat Tool':'全部'
+let category=seriesAt(id)||'全部'
 function filterShots(){
  const query=$('input[type=search]').value.toLowerCase().trim()
  let count=0
@@ -81,7 +86,7 @@ function filterShots(){
  grid.dataset.empty=count?'':'没有匹配的镜头'
 }
 $('input[type=search]').oninput=filterShots
-for(const name of ['全部','Cat Tool',...new Set(shots.map(s=>s[1]))]){
+for(const name of ['全部','Cat Tool','截稿倒计时',...new Set(shots.map(s=>s[1]))]){
  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',name===category);b.onclick=()=>{category=name;for(const item of filters.children)item.setAttribute('aria-pressed',item===b);filterShots()};filters.append(b)
 }
 

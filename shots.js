@@ -32,5 +32,18 @@ const shots=[
 ["Quote to Action", "Typography", 3055, 155, "The underlined quote moves left. An arrow introduces the next action on the right.", "Keep both phrases short enough to read together.", 0, "Wipe", 53, "Quote", 90, "Shift", 141, "Action", {"fps": 60, "series": "Cat Tool", "zh": "读书划线变行动"}],
 ["Goal Tickets", "Collage", 3210, 167, "The quote moves up as a cream goal ticket slides aside to make room for a yellow next step.", "Use the brighter ticket for the smaller, immediate action.", 0, "Pair", 41, "Goal", 103, "Split", 139, "Next step", {"fps": 60, "series": "Cat Tool", "zh": "目标与行动票据"}],
 ["Confirm and Focus", "UI", 3377, 153, "An expanding circle brings the interface back. The cursor confirms the exercise and the timeline recedes.", "Place the confirmation button near the previous focus point.", 0, "Iris", 35, "Timeline", 91, "Click", 146, "Cat enters", {"fps": 60, "series": "Cat Tool", "zh": "采纳练习"}],
-["Cat End Card", "Character", 3530, 176, "The cat springs into a blue circle. Stars pulse around it as the final line and gold rule settle.", "Time the final line to the landing and leave a short reading pause.", 0, "Arrival", 52, "Confirmation", 110, "Blue disc", 153, "Tagline", {"fps": 60, "series": "Cat Tool", "zh": "黑猫蓝圈片尾"}]
+["Cat End Card", "Character", 3530, 176, "The cat springs into a blue circle. Stars pulse around it as the final line and gold rule settle.", "Time the final line to the landing and leave a short reading pause.", 0, "Arrival", 52, "Confirmation", 110, "Blue disc", 153, "Tagline", {"fps": 60, "series": "Cat Tool", "zh": "黑猫蓝圈片尾"}],
+["桌面预警", "UI", 26, 69, "胶囊居中，桌面由粉转红。", "让颜色先于数字传递紧迫感。", 0, "入场", 17, "渐红", 41, "读秒", {"series": "截稿倒计时", "fps": 30}],
+["清单越写越长", "排版", 95, 141, "待办从一行向下累加。", "固定标题，让新增行推动视线。", 0, "入场", 45, "累加", 113, "满列", {"series": "截稿倒计时", "fps": 30}],
+["手机挤入清单", "拼贴", 236, 97, "手机在清单旁连续切换短视频。", "固定机框，只替换屏内画面。", 0, "入场", 28, "换屏", 62, "再切", {"series": "截稿倒计时", "fps": 30}],
+["七天压成一天", "时间", 333, 391, "浮雕日历逐格铺开，剩余天数骤减。", "先留足阅读时间，再加速跳数。", 0, "入场", 95, "整周", 244, "最后一天", {"series": "截稿倒计时", "fps": 30}],
+["一天走完", "时间", 724, 176, "指针快速扫过表盘，右侧保留一天字样。", "用静止文字衬托指针速度。", 0, "入场", 51, "转动", 135, "回旋", {"series": "截稿倒计时", "fps": 30}],
+["倒数七日", "时间", 900, 109, "同一排日期从第七天推进到第一天。", "保持数字基线稳定。", 0, "入场", 45, "跳数", 78, "第一天", {"series": "截稿倒计时", "fps": 30}],
+["悬浮计时胶囊", "UI", 1009, 91, "小钟和剩余时间收在同一个圆角控件里。", "给光标留出进入空间。", 0, "入场", 27, "时间", 68, "光标", {"series": "截稿倒计时", "fps": 30}],
+["双截止设置", "UI", 1100, 385, "看板切到编辑表单，两组时间在右边分列。", "把关键字段放大到表单旁。", 0, "入场", 65, "表单", 150, "双时间", {"series": "截稿倒计时", "fps": 30}],
+["桌面逐级变红", "UI", 1485, 305, "右上角计时器移到中央，壁纸随倒计时变红。", "让位移和颜色分阶段变化。", 0, "入场", 110, "居中", 216, "红色预警", {"series": "截稿倒计时", "fps": 30}],
+["开始计时与重置", "UI", 1790, 366, "展开看板，启动倒计时，桌面恢复浅色。", "保留点击前后的状态变化。", 0, "入场", 100, "启动", 282, "恢复", {"series": "截稿倒计时", "fps": 30}],
+["提前一天", "排版", 2156, 144, "两行文字之间用浮雕时间条展示提前量。", "用短标签标明两个时间点。", 0, "入场", 38, "时间条", 98, "对照", {"series": "截稿倒计时", "fps": 30}],
+["时钟反问", "时间", 2300, 128, "左侧秒针旋转，右侧问题停留。", "让观众看完问题再切走。", 0, "入场", 31, "转动", 87, "停留", {"series": "截稿倒计时", "fps": 30}],
+["红色读秒片尾", "UI", 2428, 118, "桌面再次转红，胶囊显示最后几秒。", "复用片头构图呼应开场。", 0, "入场", 30, "渐红", 72, "读秒", {"series": "截稿倒计时", "fps": 30}]
 ]
