@@ -23,7 +23,7 @@ function show(i){
  id=i;picker.value=i
  const [title,type,start,len,desc,tip,...keys]=shots[i],num=number(i)
  const meta=typeof keys.at(-1)==='object'?keys.pop():null
- const landscape=['截稿倒计时','AI 婚礼'].includes(meta?.series)
+ const landscape=['截稿倒计时','AI 婚礼','审美网站'].includes(meta?.series)
  v.style.aspectRatio=landscape?'16/9':''
  fps=meta?.fps||30
  if(!meta) v.loop=true
@@ -42,9 +42,9 @@ function show(i){
  }
  steps=[...document.querySelectorAll('nav button')];steps.forEach(b=>b.onclick=()=>seek(b.dataset.f))
  const src=i?'clips/'+num+'.mp4':'profiles.mp4'
- $('aside .row').innerHTML=landscape?'<span>1920 × 1080 · '+fps+' fps</span><span>含原声与字幕</span>':meta?'<span>1440 × 960 · 60 fps</span><span>中文原声与字幕</span>':i?'<span>1440 × 960 · 30 fps</span><span>含原声与字幕</span>':source
+ $('aside .row').innerHTML=meta?.series==='审美网站'?'<span>1920 × 1080 · 30 fps · 无声</span><a href="https://github.com/jiangjinhong181-spec/footage-library/tree/main/source/design-sites">动效源码 ↗</a>':landscape?'<span>1920 × 1080 · '+fps+' fps</span><span>含原声与字幕</span>':meta?'<span>1440 × 960 · 60 fps</span><span>中文原声与字幕</span>':i?'<span>1440 × 960 · 30 fps</span><span>含原声与字幕</span>':source
  const a=$('.download');a.href=src;a.download=title+'.mp4';a.innerHTML=(meta?'Download':i?'下载片段':'下载原片')+' MP4 <b>↓</b>'
- v.setAttribute('aria-label',title);sound.hidden=!i
+ v.setAttribute('aria-label',title);sound.hidden=!i||meta?.series==='审美网站'
  v.poster='clips/'+num+'.jpg';v.src=src;v.playbackRate=+speed.value;v.play().catch(()=>{})
  for(const b of grid.children)b.classList.toggle('current',+b.dataset.i===i)
  update()
@@ -86,7 +86,7 @@ function filterShots(){
  grid.dataset.empty=count?'':'没有匹配的镜头'
 }
 $('input[type=search]').oninput=filterShots
-for(const name of ['全部','Cat Tool','截稿倒计时','AI 婚礼',...new Set(shots.map(s=>s[1]))]){
+for(const name of ['全部','Cat Tool','截稿倒计时','AI 婚礼','审美网站',...new Set(shots.map(s=>s[1]))]){
  const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',name===category);b.onclick=()=>{category=name;for(const item of filters.children)item.setAttribute('aria-pressed',item===b);filterShots()};filters.append(b)
 }
 
