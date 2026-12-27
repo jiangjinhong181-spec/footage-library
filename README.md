@@ -19,3 +19,17 @@
 ## 082–084 审美网站
 
 [源码与使用说明](source/design-sites/) · 1920 × 1080，30 fps，无声。片头搭配已有的 [046 粒子人像拖尾](https://jiangjinhong181-spec.github.io/footage-library/#046)。
+
+## 085–106 自生长知识库
+
+[连看全部 22 段](https://jiangjinhong181-spec.github.io/footage-library/#085) · 1920 × 1080，25 fps，共 97.76 秒。选择「Play all 22」按顺序播放。各段可单独下载，保留操作提示、指针、标题与高亮，去掉口播字幕和音轨。
+
+| 镜头 | 内容 |
+| --- | --- |
+| [085–087](https://jiangjinhong181-spec.github.io/footage-library/#085) | 图谱开场、原帖重点、笔记新增一行 |
+| [088–095](https://jiangjinhong181-spec.github.io/footage-library/#088) | 创建 Obsidian 仓库、连接 Codex、编写 AGENTS.md、迁移目录 |
+| [096–098](https://jiangjinhong181-spec.github.io/footage-library/#096) | 拖入摘记、输入整理指令、提炼要点 |
+| [099–104](https://jiangjinhong181-spec.github.io/footage-library/#099) | 找到旧笔记、修改初稿、定稿回写、重新打开验证 |
+| [105–106](https://jiangjinhong181-spec.github.io/footage-library/#105) | 拖动关系图谱、居中题字收尾 |
+
+演示库用于展示操作，指令文字为后期排版。086 引用的帖子数据仅反映录制时的画面。
