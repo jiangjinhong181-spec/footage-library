@@ -33,3 +33,9 @@
 | [105–106](https://jiangjinhong181-spec.github.io/footage-library/#105) | 拖动关系图谱、居中题字收尾 |
 
 演示库用于展示操作，指令文字为后期排版。086 引用的帖子数据仅反映录制时的画面。
+
+## 107–133 GitHub 周榜
+
+[连看 27 段](https://jiangjinhong181-spec.github.io/footage-library/#107) · 1920 × 1080，25 fps，103.24 秒。无人物层、口播字幕和音轨。大数字为五选倒数顺序，周榜名次见右侧和片尾。
+
+107–108 开场，109–111 DemoLab，112–115 Agent-Reach，116–119 HyperFrames，120–125 dsh-Go，126–132 Orca，133 汇总。搜索命令为排版示意，条形榜为示例数据。手机界面为 dsh-Go 官方截图，未实测远程连接。130–132 采用 Orca 项目示例图。
